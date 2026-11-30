@@ -190,7 +190,7 @@
     }
   }
 
-  /* ---------- Entrenadores desde la base local ---------- */
+  /* ---------- Entrenadores: panel (Supabase) o base local ---------- */
 
   function pintarEntrenadores(lista) {
     var contenedor = document.getElementById("entrenadoresLista");
@@ -215,7 +215,10 @@
         : '<div class="trainer-avatar" aria-hidden="true">' + esc(inicial) + "</div>";
       var descripcion = entrenador.descripcion
         ? "<p>" + esc(entrenador.descripcion) + "</p>"
-        : "<p>Arma tu rutina, te corrige cuando algo está mal y revisa cómo avanzas de un mes a otro. Si es tu primera vez en un gimnasio, te acompaña en las primeras clases.</p>";
+        : "<p>Te arma la rutina, te corrige cuando algo está mal y revisa cómo avanzas de un mes a otro. Si es tu primera vez en un gimnasio, te acompaña en las primeras clases.</p>";
+      var etiqueta = entrenador.etiqueta
+        ? '<span class="badge badge-soft">' + esc(entrenador.etiqueta) + "</span>"
+        : "";
 
       return (
         '<article class="trainer card">' +
@@ -224,6 +227,7 @@
             "<h3>" + esc(nombreVisible) + "</h3>" +
             '<p class="trainer-role">' + esc(entrenador.rol || "Entrenador") + "</p>" +
             descripcion +
+            etiqueta +
           "</div>" +
         "</article>"
       );
@@ -231,6 +235,15 @@
 
     contenedor.hidden = false;
     if (unico) unico.hidden = true;
+  }
+
+  function pintarEquipo(entrenadoresPanel) {
+    /* Prioridad: lista del panel, después export local, después respaldo */
+    var lista = (entrenadoresPanel && entrenadoresPanel.length)
+      ? entrenadoresPanel
+      : window.ENTRENADORES_WEB;
+
+    pintarEntrenadores(lista);
   }
 
   /* ---------- Galería ---------- */
@@ -437,9 +450,12 @@
     pintarPlanes(datos.planes);
     pintarTurnos(datos.turnos);
     pintarEntrenador(datos.entrenador);
+    pintarEquipo(datos.entrenadores);
     pintarGaleria(datos.galeria);
     pintarPasos(datos.pasos);
     pintarJsonLd(sitio, contacto);
+
+    if (window.GYM_CONTADORES) window.GYM_CONTADORES.animar();
   }
 
   /* ---------- Cargar ---------- */
@@ -468,8 +484,8 @@
   }
 
   function iniciar() {
-    /* La lista de entrenadores viene de la base local (entrenadores.js),
-       no de Supabase: se pinta siempre, aunque el panel este caido. */
+    /* Antes de que cargue Supabase se pinta el export local (entrenadores.js)
+       como respaldo; si el panel trae entrenadores, pintar() los reemplaza. */
     pintarEntrenadores(window.ENTRENADORES_WEB);
     cargar();
   }

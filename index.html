@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>AltaPinta GYM — Tu hora de gimnasio, todos los días</title>
-  <meta name="description" content="Un turno fijo de una hora que es tuyo cada día. Dos planes, entrenador si lo quieres y un solo pago al mes.">
+  <meta name="description" content="Tienes tu turno fijo: llegas, entrenas y te vas. A la misma hora todos los días y con un solo pago al mes.">
   <meta name="theme-color" id="metaTema" content="#080808">
 
   <!-- Tema: se aplica antes de pintar para que no parpadee -->
@@ -74,6 +74,7 @@
         <a href="#horarios">Horarios</a>
         <a href="#entrenador">Equipo</a>
         <a href="#app">App</a>
+        <a href="#preguntas">Preguntas</a>
         <a href="#contacto">Contacto</a>
         <a class="btn btn-primary btn-sm" data-wa data-wa-texto="Hola, quiero información sobre AltaPinta GYM"
            href="https://wa.me/5491100000000" target="_blank" rel="noopener">Escríbenos</a>
@@ -130,7 +131,7 @@
 
         <dl class="hero-stats">
           <div>
-            <dt data-stat-turnos>12</dt>
+            <dt data-stat-turnos data-contador>12</dt>
             <dd>turnos por día</dd>
           </div>
           <div>
@@ -138,7 +139,7 @@
             <dd>horario</dd>
           </div>
           <div>
-            <dt data-stat-planes>2</dt>
+            <dt data-stat-planes data-contador>2</dt>
             <dd>planes</dd>
           </div>
           <div>
@@ -293,7 +294,7 @@
             <h3 id="entrenadorNombre">Jorge</h3>
             <p class="trainer-role" id="entrenadorRol">Entrenador</p>
             <p id="entrenadorDesc">
-              Arma tu rutina, te corrige cuando algo está mal y revisa cómo avanzas de un mes a otro. Si es tu primera vez en un gimnasio, te acompaña en las primeras clases.
+              Te arma la rutina, te corrige cuando algo está mal y revisa cómo avanzas de un mes a otro. Si es tu primera vez en un gimnasio, te acompaña en las primeras clases.
             </p>
           </div>
 
@@ -336,7 +337,7 @@
           </li>
           <li class="card">
             <span class="step-num">02</span>
-            <h3>Escoge tu hora</h3>
+            <h3>Elige tu hora</h3>
             <p>Mañana temprano o después del trabajo. Un horario fijo de una hora.</p>
           </li>
           <li class="card">
@@ -370,7 +371,7 @@
 
             <div class="app-acciones">
               <a class="btn btn-primary"
-                 href="https://github.com/ArielDavidXD/GymApplication/releases/latest/download/altapinta-gym.apk"
+                 href="https://github.com/ArielDavidXD/GymApplication/releases/latest/download/app-release.apk"
                  download>
                 Descargar APK
               </a>
@@ -390,6 +391,45 @@
           <div class="app-icono" aria-hidden="true">
             <img src="img/logo.jpg" alt="" width="140" height="140">
           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= PREGUNTAS FRECUENTES ================= -->
+
+    <section class="section section-alt" id="preguntas">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Lo que todos preguntan</h2>
+          <p class="section-sub">
+            Si te queda alguna duda, escríbenos y te respondemos.
+          </p>
+        </header>
+
+        <div class="faq reveal">
+          <details>
+            <summary>¿Qué pasa si falto un día?</summary>
+            <p>Nada: tu turno queda reservado igual. El pago es mensual y no depende de los días que vengas.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar de turno?</summary>
+            <p>Sí, si hay lugar en otro horario. Avísanos por WhatsApp y lo cambiamos.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se paga?</summary>
+            <p>En efectivo o por transferencia, una sola vez al mes. Tu día de pago es el día en que te inscribes.</p>
+          </details>
+          <details>
+            <summary>¿Necesito experiencia para arrancar?</summary>
+            <p>No. Con el plan Premium un entrenador te arma la rutina y te acompaña, sobre todo en las primeras clases.</p>
+          </details>
+          <details>
+            <summary>¿Qué llevo el primer día?</summary>
+            <p>Ropa cómoda, toalla y una botella de agua. El resto lo ponemos nosotros.</p>
+          </details>
         </div>
 
       </div>
@@ -462,7 +502,7 @@
           </div>
 
           <aside class="card cta-card reveal">
-            <h3>¿Nunca has entrenado?</h3>
+            <h3>¿Nunca entrenaste?</h3>
             <p>
               No pasa nada. Cuéntanos qué quieres lograr y te decimos qué plan y qué horario te convienen.
             </p>
@@ -492,6 +532,7 @@
         <a href="#horarios">Horarios</a>
         <a href="#entrenador">Equipo</a>
         <a href="#app">App</a>
+        <a href="#preguntas">Preguntas</a>
         <a href="#contacto">Contacto</a>
         <a href="admin/">Administrar</a>
       </nav>
@@ -502,6 +543,15 @@
 
     </div>
   </footer>
+
+  <!-- Botón flotante: usa el número de WhatsApp del panel (data-wa) -->
+  <a class="wa-float" data-wa data-wa-texto="Hola, quiero información sobre AltaPinta GYM"
+     href="https://wa.me/5491100000000" target="_blank" rel="noopener"
+     aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
 
   <script src="config.js"></script>
   <script src="entrenadores.js"></script>

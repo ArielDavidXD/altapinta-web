@@ -169,6 +169,59 @@
     });
   }
 
+  /* ---------- Contadores del hero ---------- */
+
+  function animarContadores() {
+    var items = document.querySelectorAll("[data-contador]");
+
+    items.forEach(function (el) {
+      var destino = parseInt(el.textContent.replace(/\D/g, ""), 10);
+
+      if (!isFinite(destino) || destino <= 0 || el.getAttribute("data-animado") === "si") {
+        return;
+      }
+
+      el.setAttribute("data-animado", "si");
+
+      if (sinMovimiento) return; /* queda el valor final */
+
+      var inicio = null;
+      var duracion = 1200;
+
+      function paso(ahora) {
+        if (inicio === null) inicio = ahora;
+        var t = Math.min(1, (ahora - inicio) / duracion);
+        var suave = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(destino * suave));
+        if (t < 1) requestAnimationFrame(paso);
+      }
+
+      requestAnimationFrame(paso);
+    });
+  }
+
+  /* Lo usa contenido.js cuando los números cambian con los datos del panel */
+  window.GYM_CONTADORES = { animar: animarContadores };
+
+  var stats = document.querySelector(".hero-stats");
+
+  if (stats && "IntersectionObserver" in window && !sinMovimiento) {
+    var vigiaStats = new IntersectionObserver(
+      function (entradas, observador) {
+        entradas.forEach(function (entrada) {
+          if (!entrada.isIntersecting) return;
+          animarContadores();
+          observador.disconnect();
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    vigiaStats.observe(stats);
+  } else {
+    animarContadores();
+  }
+
   /* ---------- Año del footer ---------- */
 
   var anio = document.getElementById("year");

@@ -68,7 +68,7 @@
     general: "General",
     planes: "Planes y precios",
     turnos: "Turnos",
-    entrenador: "Entrenador",
+    entrenador: "Entrenadores",
     galeria: "Galería",
     contacto: "Contacto",
     apariencia: "Apariencia",
@@ -256,7 +256,7 @@
       datos.sitio.apariencia.acento = "";
     }
 
-    ["planes", "turnos", "galeria", "pasos"].forEach(function (clave) {
+    ["planes", "turnos", "galeria", "pasos", "entrenadores"].forEach(function (clave) {
       if (!Array.isArray(datos[clave])) datos[clave] = [];
     });
   }
@@ -278,11 +278,20 @@
     datos = (filas[0] && filas[0].datos) || {};
     normalizar();
 
+    /* El bloque único de antes (datos.entrenador) pasa a la lista */
+    if (!datos.entrenadores.length &&
+        datos.entrenador &&
+        (datos.entrenador.nombre || datos.entrenador.descripcion || datos.entrenador.foto)) {
+      datos.entrenadores.push(datos.entrenador);
+    }
+
     renderPlanes();
     renderTurnos();
     renderPasos();
     renderGaleria();
+    renderEntrenadores();
     llenarTodo();
+    actualizarFotosEntrenadores();
 
     sucio = false;
     estado("Sin cambios", "");
@@ -467,6 +476,64 @@
     }).join("");
   }
 
+  function renderEntrenadores() {
+    var contenedor = $("#entrenadoresEditor");
+
+    contenedor.innerHTML = datos.entrenadores.map(function (entrenador, i) {
+      return (
+        '<article class="bloque">' +
+          '<div class="bloque-head">' +
+            "<h3>Entrenador " + (i + 1) + "</h3>" +
+            '<button type="button" class="btn btn-peligro" data-accion="borrar-entrenador" data-i="' + i + '">Eliminar</button>' +
+          "</div>" +
+
+          '<div class="fila">' +
+            '<label class="campo"><span>Nombre</span><input data-campo="entrenadores.' + i + '.nombre"></label>' +
+            '<label class="campo"><span>Cargo</span><input data-campo="entrenadores.' + i + '.rol" placeholder="Entrenador"></label>' +
+          "</div>" +
+
+          '<label class="campo"><span>Descripción</span><textarea rows="3" data-campo="entrenadores.' + i + '.descripcion"></textarea></label>' +
+
+          '<label class="campo"><span>Etiqueta (opcional)</span><input data-campo="entrenadores.' + i + '.etiqueta" placeholder="Incluido en Premium"></label>' +
+
+          '<div class="campo">' +
+            "<span>Foto</span>" +
+            '<div class="subida">' +
+              '<img class="miniatura redonda" data-foto-preview="' + i + '" alt="" hidden>' +
+              '<div class="subida-acciones">' +
+                '<label class="btn btn-secundario">Subir foto' +
+                  '<input type="file" accept="image/*" data-foto-input="' + i + '" hidden>' +
+                "</label>" +
+                '<button type="button" class="btn btn-peligro" data-accion="quitar-foto-entrenador" data-i="' + i + '" hidden>Quitar</button>' +
+                '<span class="ayuda" data-foto-estado="' + i + '"></span>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function actualizarFotosEntrenadores() {
+    $$("[data-foto-preview]").forEach(function (img) {
+      var i = Number(img.getAttribute("data-foto-preview"));
+      var entrenador = (datos.entrenadores && datos.entrenadores[i]) || {};
+      var quitar = document.querySelector(
+        '[data-accion="quitar-foto-entrenador"][data-i="' + i + '"]'
+      );
+
+      if (entrenador.foto) {
+        img.src = entrenador.foto;
+        img.hidden = false;
+        if (quitar) quitar.hidden = false;
+      } else {
+        img.removeAttribute("src");
+        img.hidden = true;
+        if (quitar) quitar.hidden = true;
+      }
+    });
+  }
+
   function actualizarPreviews() {
     if (!datos) return;
 
@@ -480,18 +547,6 @@
     } else {
       previewHero.hidden = true;
       quitarHero.hidden = true;
-    }
-
-    var fotoEntrenador = datos.entrenador.foto || "";
-    var previewEntrenador = $("#previewEntrenador");
-    var quitarEntrenador = $("#quitarEntrenador");
-    if (fotoEntrenador) {
-      previewEntrenador.src = fotoEntrenador;
-      previewEntrenador.hidden = false;
-      quitarEntrenador.hidden = false;
-    } else {
-      previewEntrenador.hidden = true;
-      quitarEntrenador.hidden = true;
     }
   }
 
@@ -762,11 +817,18 @@
       } else if (accion === "borrar-foto") {
         datos.galeria.splice(indice, 1);
         renderGaleria();
+      } else if (accion === "borrar-entrenador") {
+        datos.entrenadores.splice(indice, 1);
+        renderEntrenadores();
+      } else if (accion === "quitar-foto-entrenador") {
+        if (datos.entrenadores[indice]) datos.entrenadores[indice].foto = "";
+        actualizarFotosEntrenadores();
       } else {
         return;
       }
 
       llenarTodo();
+      actualizarFotosEntrenadores();
       marcarSucio();
     });
 
@@ -802,6 +864,48 @@
       renderPasos();
       llenarTodo();
       marcarSucio();
+    });
+
+    $("#btnAgregarEntrenador").addEventListener("click", function () {
+      datos.entrenadores.push({
+        nombre: "",
+        rol: "Entrenador",
+        descripcion: "",
+        etiqueta: "",
+        foto: ""
+      });
+      renderEntrenadores();
+      llenarTodo();
+      actualizarFotosEntrenadores();
+      marcarSucio();
+    });
+
+    /* Foto de cada entrenador (delegado: el editor es dinámico) */
+    document.addEventListener("change", function (evento) {
+      var input = evento.target.closest("[data-foto-input]");
+      if (!input || !datos) return;
+
+      var i = Number(input.getAttribute("data-foto-input"));
+      var archivo = input.files[0];
+      var nota = document.querySelector('[data-foto-estado="' + i + '"]');
+      if (!archivo) return;
+
+      if (nota) nota.textContent = "Subiendo…";
+
+      subirFoto(archivo)
+        .then(function (url) {
+          if (!datos.entrenadores[i]) return;
+          datos.entrenadores[i].foto = url;
+          actualizarFotosEntrenadores();
+          marcarSucio();
+          if (nota) nota.textContent = "Foto lista. Guardá los cambios.";
+        })
+        .catch(function (error) {
+          if (nota) nota.textContent = "Error: " + error.message;
+        })
+        .then(function () {
+          input.value = "";
+        });
     });
 
     /* Apariencia: color de acento */
@@ -871,26 +975,6 @@
       evento.target.value = "";
     });
 
-    $("#inputEntrenador").addEventListener("change", async function (evento) {
-      var archivo = evento.target.files[0];
-      if (!archivo) return;
-
-      var nota = $("#estadoEntrenador");
-      nota.textContent = "Subiendo…";
-
-      try {
-        var url = await subirFoto(archivo);
-        datos.entrenador.foto = url;
-        actualizarPreviews();
-        marcarSucio();
-        nota.textContent = "Foto lista. Guardá los cambios.";
-      } catch (error) {
-        nota.textContent = "Error: " + error.message;
-      }
-
-      evento.target.value = "";
-    });
-
     $("#inputGaleria").addEventListener("change", async function (evento) {
       var archivos = Array.prototype.slice.call(evento.target.files);
       if (!archivos.length) return;
@@ -921,12 +1005,6 @@
 
     $("#quitarHero").addEventListener("click", function () {
       datos.sitio.hero.foto = "";
-      actualizarPreviews();
-      marcarSucio();
-    });
-
-    $("#quitarEntrenador").addEventListener("click", function () {
-      datos.entrenador.foto = "";
       actualizarPreviews();
       marcarSucio();
     });

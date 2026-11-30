@@ -253,43 +253,15 @@
         <!-- ---------- ENTRENADOR ---------- -->
 
         <section class="seccion" data-panel="entrenador" hidden>
-          <h2>Entrenador</h2>
+          <h2>Entrenadores</h2>
+          <p class="ayuda">
+            Se muestran en el sitio en el orden de la lista. Si no hay
+            ninguno, el sitio usa la lista exportada de la base local y, si
+            tampoco, el bloque de respaldo.
+          </p>
 
-          <div class="fila">
-            <label class="campo">
-              <span>Nombre</span>
-              <input data-campo="entrenador.nombre">
-            </label>
-            <label class="campo">
-              <span>Cargo</span>
-              <input data-campo="entrenador.rol" placeholder="Entrenador">
-            </label>
-          </div>
-
-          <label class="campo">
-            <span>Descripción</span>
-            <textarea rows="3" data-campo="entrenador.descripcion"></textarea>
-          </label>
-
-          <label class="campo">
-            <span>Etiqueta (opcional)</span>
-            <input data-campo="entrenador.etiqueta" placeholder="Incluido en Premium">
-          </label>
-
-          <div class="campo">
-            <span>Foto</span>
-            <div class="subida">
-              <img class="miniatura redonda" id="previewEntrenador" alt="" hidden>
-              <div class="subida-acciones">
-                <label class="btn btn-secundario">
-                  Subir foto
-                  <input type="file" accept="image/*" id="inputEntrenador" hidden>
-                </label>
-                <button type="button" class="btn btn-peligro" id="quitarEntrenador" hidden>Quitar</button>
-                <span class="ayuda" id="estadoEntrenador"></span>
-              </div>
-            </div>
-          </div>
+          <div id="entrenadoresEditor"></div>
+          <button type="button" class="btn btn-secundario" id="btnAgregarEntrenador">+ Agregar entrenador</button>
         </section>
 
         <!-- ---------- GALERÍA ---------- -->

@@ -31,7 +31,7 @@ Cambiala la primera vez desde la pestaña **Cuenta**.
 | General | Textos de la portada, foto de fondo, nota de pagos y pasos |
 | Planes | Nombre, descripción, precios, beneficios y plan destacado |
 | Turnos | Horarios y grupos (Mañana, Tarde, etc.) |
-| Entrenador | Nombre, cargo, descripción, etiqueta y foto (contenido de Supabase) |
+| Entrenadores | Lista editable: nombre, cargo, descripción, etiqueta y foto de cada uno |
 | Galería | Fotos del local (si está vacía, la sección no aparece) |
 | Contacto | Dirección, WhatsApp, teléfono, Instagram y horarios |
 | Apariencia | Tema por defecto del sitio y color de acento |
@@ -51,8 +51,14 @@ Las fotos se achican solas (máx. 1600 px) antes de subirse.
 
 ## Entrenadores desde la base local
 
-La sección **Equipo** no depende de Supabase. Se genera desde la tabla
-`"Entrenadores"` de la base local `GYM` con:
+La sección **Equipo** se puede administrar desde el panel (pestaña
+**Entrenadores**, guardada en Supabase). El orden de prioridad es:
+
+1. Entrenadores del panel (Supabase).
+2. Export de la base local (`entrenadores.js`), si el panel está vacío.
+3. Bloque de respaldo de `index.html`, si no hay nada de lo anterior.
+
+El export se genera desde la tabla `"Entrenadores"` de la base local `GYM` con:
 
 ```powershell
 .\exportar_entrenadores.ps1
@@ -65,8 +71,9 @@ igual que la app de escritorio). Para actualizar también el sitio público:
 .\exportar_entrenadores.ps1 -Publicar
 ```
 
-Si `entrenadores.js` tiene datos, esa lista manda sobre el entrenador único
-del panel. Si está vacío, queda el bloque de respaldo de `index.html`.
+Si el panel tiene entrenadores cargados, esos mandan; `entrenadores.js` queda
+como respaldo. Si `entrenadores.js` tampoco tiene datos, se muestra el bloque
+de respaldo de `index.html`.
 
 ## Cómo está armado
 
@@ -102,7 +109,7 @@ La sección **"Obtené nuestra app"** descarga el APK desde GitHub Releases del
 repo `ArielDavidXD/GymApplication` (público):
 
 - Descarga directa:
-  `https://github.com/ArielDavidXD/GymApplication/releases/latest/download/altapinta-gym.apk`
+  `https://github.com/ArielDavidXD/GymApplication/releases/latest/download/app-release.apk`
 - Todas las versiones:
   `https://github.com/ArielDavidXD/GymApplication/releases`
 
@@ -112,18 +119,18 @@ repo `ArielDavidXD/GymApplication` (público):
 
    ```powershell
    cd C:\Users\Ariel David\AndroidStudioProjects\GymApplication
-   gradlew.bat assembleDebug
+   gradlew.bat assembleRelease
    ```
+   El archivo queda en `app/build/outputs/apk/release/app-release.apk`.
 
 2. Entrar a https://github.com/ArielDavidXD/GymApplication/releases
    → **Draft a new release**.
-3. Elegir un tag nuevo (por ejemplo `v1.1`), adjuntar
-   `app/build/outputs/apk/debug/app-debug.apk` **renombrado a
-   `altapinta-gym.apk`** y publicar.
+3. Elegir un tag nuevo (por ejemplo `v1.2`), adjuntar el APK con el nombre
+   `app-release.apk` y publicar.
 4. Listo: el botón del sitio siempre baja la última release, no hay que tocar
    el HTML.
 
-> El archivo adjunto debe llamarse siempre `altapinta-gym.apk` para que el
+> El archivo adjunto debe llamarse siempre `app-release.apk` para que el
 > link `latest/download` siga funcionando.
 
 ## Si se olvida la contraseña
