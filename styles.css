@@ -929,12 +929,20 @@ button {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
 .gallery-item {
   display: block;
+  width: 100%;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -957,6 +965,61 @@ button {
 
 .gallery-item:hover img {
   transform: scale(1.05);
+}
+
+/* ---------- Lightbox (zoom de fotos) ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 4, 6, 0.92);
+}
+
+.lightbox-fig {
+  margin: 0;
+  max-width: min(1100px, 94vw);
+}
+
+.lightbox-fig img {
+  display: block;
+  max-width: 94vw;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: zoom-out;
+}
+
+.lightbox-fig figcaption {
+  margin-top: 12px;
+  text-align: center;
+  color: #e8e8ec;
+  font-size: 0.9rem;
+}
+
+.lightbox-cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.sin-scroll {
+  overflow: hidden;
 }
 
 /* ---------- Pasos ---------- */

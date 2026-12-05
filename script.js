@@ -222,6 +222,49 @@
     animarContadores();
   }
 
+  /* ---------- Lightbox: zoom de las fotos de la galeria ---------- */
+
+  var lightbox = document.getElementById("lightbox");
+
+  if (lightbox) {
+    var lightboxImg = document.getElementById("lightboxImg");
+    var lightboxTexto = document.getElementById("lightboxTexto");
+    var lightboxCerrar = document.getElementById("lightboxCerrar");
+    var origen = null;
+
+    function abrirLightbox(boton) {
+      var mini = boton.querySelector("img");
+      if (!mini) return;
+      origen = boton;
+      lightboxImg.src = boton.getAttribute("data-grande") || mini.getAttribute("src");
+      lightboxImg.alt = mini.getAttribute("alt") || "";
+      if (lightboxTexto) lightboxTexto.textContent = mini.getAttribute("alt") || "";
+      lightbox.hidden = false;
+      document.body.classList.add("sin-scroll");
+      lightboxCerrar.focus();
+    }
+
+    function cerrarLightbox() {
+      lightbox.hidden = true;
+      document.body.classList.remove("sin-scroll");
+      lightboxImg.src = "";
+      if (origen) origen.focus();
+    }
+
+    document.querySelectorAll(".gallery-item").forEach(function (boton) {
+      boton.addEventListener("click", function () { abrirLightbox(boton); });
+    });
+
+    lightboxCerrar.addEventListener("click", cerrarLightbox);
+    lightboxImg.addEventListener("click", cerrarLightbox);
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) cerrarLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lightbox.hidden) cerrarLightbox();
+    });
+  }
+
   /* ---------- Año del footer ---------- */
 
   var anio = document.getElementById("year");
