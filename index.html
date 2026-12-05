@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>AltaPinta GYM — Tu hora de gimnasio, todos los días</title>
-  <meta name="description" content="Tienes tu turno fijo: llegas, entrenas y te vas. A la misma hora todos los días y con un solo pago al mes.">
+  <title>AltaPinta GYM — Entrena con nosotros</title>
+  <meta name="description" content="Gimnasio con planes mensuales y entrenador opcional. Conoce nuestras instalaciones y consulta nuestros planes.">
   <meta name="theme-color" id="metaTema" content="#080808">
 
   <!-- Tema: se aplica antes de pintar para que no parpadee -->
@@ -27,22 +27,21 @@
   <!-- Redes sociales (cambiar la URL cuando el sitio esté publicado) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="AltaPinta GYM">
-  <meta property="og:description" content="Un turno fijo de una hora que es tuyo cada día. Dos planes y entrenador si lo quieres.">
+  <meta property="og:description" content="Planes mensuales, entrenador opcional y un lugar para entrenar a tu ritmo.">
   <meta property="og:image" content="img/logo.jpg">
 
   <link rel="icon" href="img/logo.jpg">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- CONTENIDO: los textos, precios, turnos, fotos y datos de contacto se
-       editan desde el panel /admin/. Lo escrito aquí es solo el respaldo
-       por si el sitio se abre sin conexión. -->
+  <!-- CONTENIDO: los textos, planes, horarios y fotos viven en este HTML.
+       El panel /admin/ maneja contacto, entrenadores y apariencia. -->
 
   <script type="application/ld+json" id="jsonld">
   {
     "@context": "https://schema.org",
     "@type": "HealthClub",
     "name": "AltaPinta GYM",
-    "description": "Gimnasio con turnos fijos de una hora, dos planes y entrenador.",
+    "description": "Gimnasio con planes mensuales y entrenador opcional.",
     "image": "img/logo.jpg",
     "telephone": "+54 9 11 0000-0000",
     "address": {
@@ -111,16 +110,17 @@
 
     <section class="hero" id="inicio">
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-foto" id="heroFoto" aria-hidden="true" hidden></div>
+      <div class="hero-foto" id="heroFoto" aria-hidden="true"
+           style="background-image:url('img/hero-sala.jpg')"></div>
 
       <div class="container hero-inner">
 
-        <p class="eyebrow" data-hero-etiqueta>Turnos de una hora · De 7 a 21</p>
+        <p class="eyebrow" data-hero-etiqueta>Entrena con nosotros · De 7 a 21</p>
 
-        <h1><span data-hero-titulo>Una hora al día.</span><br><span class="grad" data-hero-destacado>Hazla tuya.</span></h1>
+        <h1><span data-hero-titulo>Tu lugar para entrenar,</span><br><span class="grad" data-hero-destacado>todos los días.</span></h1>
 
         <p class="lead" data-hero-bajada>
-          Tienes tu turno fijo: llegas, entrenas y te vas. A la misma hora todos los días y con un solo pago al mes.
+          Entrena a tu ritmo, con el acompañamiento que elijas. Conoce nuestras instalaciones y consulta nuestros planes.
         </p>
 
         <div class="hero-actions">
@@ -131,20 +131,16 @@
 
         <dl class="hero-stats">
           <div>
-            <dt data-stat-turnos data-contador>12</dt>
-            <dd>turnos por día</dd>
+            <dt>7 a 21</dt>
+            <dd>horario de atención</dd>
           </div>
           <div>
-            <dt data-stat-horario>7 a 21</dt>
-            <dd>horario</dd>
-          </div>
-          <div>
-            <dt data-stat-planes data-contador>2</dt>
+            <dt data-contador>2</dt>
             <dd>planes</dd>
           </div>
           <div>
-            <dt>1 h</dt>
-            <dd>por turno</dd>
+            <dt>Premium</dt>
+            <dd>con entrenador</dd>
           </div>
         </dl>
 
@@ -173,14 +169,14 @@
             </header>
 
             <p class="price">
-              <span class="price-main">$3.750</span>
+              <span class="price-main" data-precio="0-efectivo">$3.750</span>
               <span class="price-note">efectivo</span>
             </p>
-            <p class="price-alt">$4.750 por transferencia</p>
+            <p class="price-alt" data-precio="0-transferencia">$4.750 por transferencia</p>
 
             <ul class="features">
               <li>Acceso al gimnasio</li>
-              <li>Tu turno fijo de una hora</li>
+              <li>Acceso a todas las áreas</li>
               <li>Tu rutina, a tu manera</li>
               <li class="muted-item">Sin entrenador</li>
             </ul>
@@ -198,10 +194,10 @@
             </header>
 
             <p class="price">
-              <span class="price-main">$5.000</span>
+              <span class="price-main" data-precio="1-efectivo">$5.000</span>
               <span class="price-note">efectivo</span>
             </p>
-            <p class="price-alt">$6.000 por transferencia</p>
+            <p class="price-alt" data-precio="1-transferencia">$6.000 por transferencia</p>
 
             <ul class="features">
               <li>Todo lo del plan Normal</li>
@@ -230,43 +226,16 @@
 
         <header class="section-head reveal">
           <p class="eyebrow">Horarios</p>
-          <h2>Elige tu hora</h2>
+          <h2>Abierto todos los días</h2>
           <p class="section-sub">
-            Mañana o tarde, tú decides. Una vez que eliges, ese horario es tuyo. Escríbenos para ver qué turnos quedan libres.
+            De 7:00 a 21:00, sin horarios fijos: ven cuando puedas y entrena a tu ritmo. Si quieres recorrer el gimnasio antes, escríbenos y coordinamos una visita.
           </p>
         </header>
 
-        <div class="schedule" id="turnosLista">
-
-          <div class="schedule-group">
-            <h3>Mañana</h3>
-            <ul class="slots">
-              <li>07:00 – 08:00</li>
-              <li>08:00 – 09:00</li>
-              <li>09:00 – 10:00</li>
-              <li>10:00 – 11:00</li>
-              <li>11:00 – 12:00</li>
-            </ul>
-          </div>
-
-          <div class="schedule-group">
-            <h3>Tarde</h3>
-            <ul class="slots">
-              <li>14:00 – 15:00</li>
-              <li>15:00 – 16:00</li>
-              <li>16:00 – 17:00</li>
-              <li>17:00 – 18:00</li>
-              <li>18:00 – 19:00</li>
-              <li>19:00 – 20:00</li>
-              <li>20:00 – 21:00</li>
-            </ul>
-          </div>
-
-        </div>
-
         <div class="center reveal">
-          <a class="btn btn-primary" data-wa data-wa-texto="Hola, quiero consultar la disponibilidad de turnos"
-             href="https://wa.me/5491100000000" target="_blank" rel="noopener">Ver qué turnos quedan</a>
+          <a class="btn btn-primary" href="#planes">Consulta nuestros planes</a>
+          <a class="btn btn-ghost" data-wa data-wa-texto="Hola, quiero conocer las instalaciones de AltaPinta GYM"
+             href="https://wa.me/5491100000000" target="_blank" rel="noopener">Conoce las instalaciones</a>
         </div>
 
       </div>
@@ -306,7 +275,7 @@
 
     <!-- ================= GALERÍA (se muestra si hay fotos) ================= -->
 
-    <section class="section" id="galeria" hidden>
+    <section class="section" id="galeria">
       <div class="container">
 
         <header class="section-head reveal">
@@ -314,7 +283,32 @@
           <h2>Así es por dentro</h2>
         </header>
 
-        <div class="gallery" id="galeriaLista"></div>
+        <div class="gallery" id="galeriaLista">
+          <figure class="gallery-item">
+            <img src="img/galeria/sala-maquinas.jpg" alt="Sala de máquinas de fuerza del gimnasio" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/rack-barras.jpg" alt="Rack de barras y discos de peso" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/mancuernas.jpg" alt="Rack de mancuernas hexagonales junto a la pared verde" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/poleas.jpg" alt="Estación de poleas y entrenamiento funcional" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/sala-pesas.jpg" alt="Zona de peso libre con espejo y mancuernas" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/mancuernas-espejo.jpg" alt="Mancuernas reflejadas en el espejo de la sala" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/cartel-logo.jpg" alt="Cartel de GYM Alta Pinta sobre la pared verde" width="675" height="900" loading="lazy" decoding="async">
+          </figure>
+          <figure class="gallery-item">
+            <img src="img/galeria/espejo-logo.jpg" alt="Espejo con el logo luminoso de GYM Alta Pinta" width="676" height="900" loading="lazy" decoding="async">
+          </figure>
+        </div>
 
       </div>
     </section>
@@ -332,18 +326,18 @@
         <ol class="steps" id="pasosLista">
           <li class="card">
             <span class="step-num">01</span>
-            <h3>Decide cuánta ayuda quieres</h3>
-            <p>Normal si ya sabes qué hacer. Premium si prefieres que alguien te guíe.</p>
+            <h3>Elige tu plan</h3>
+            <p>Normal si entrenas por tu cuenta, Premium si prefieres que un entrenador te guíe.</p>
           </li>
           <li class="card">
             <span class="step-num">02</span>
-            <h3>Elige tu hora</h3>
-            <p>Mañana temprano o después del trabajo. Un horario fijo de una hora.</p>
+            <h3>Conoce el gimnasio</h3>
+            <p>Pasa a ver las instalaciones o escríbenos y te contamos cómo funciona.</p>
           </li>
           <li class="card">
             <span class="step-num">03</span>
-            <h3>Ven a entrenar</h3>
-            <p>Hablamos por WhatsApp, te inscribimos y te decimos cuándo es tu primer día.</p>
+            <h3>Empieza cuando quieras</h3>
+            <p>Coordinamos tu inscripción por WhatsApp y te decimos cómo arrancar.</p>
           </li>
         </ol>
 
@@ -360,7 +354,7 @@
             <p class="eyebrow">App del gimnasio</p>
             <h2>El gimnasio en tu teléfono</h2>
             <p class="app-bajada">
-              Gestiona clientes, pagos, entradas y turnos desde una sola app. Descarga el APK, instálalo y listo.
+              Gestiona clientes, pagos y entradas desde una sola app. Descarga el APK, instálalo y listo.
             </p>
 
             <ul class="app-datos">
@@ -412,11 +406,11 @@
         <div class="faq reveal">
           <details>
             <summary>¿Qué pasa si falto un día?</summary>
-            <p>Nada: tu turno queda reservado igual. El pago es mensual y no depende de los días que vengas.</p>
+            <p>Nada: tu membresía es mensual y no depende de los días que vengas.</p>
           </details>
           <details>
-            <summary>¿Puedo cambiar de turno?</summary>
-            <p>Sí, si hay lugar en otro horario. Avísanos por WhatsApp y lo cambiamos.</p>
+            <summary>¿Puedo cambiar de plan?</summary>
+            <p>Sí, avísanos por WhatsApp y lo cambiamos cuando quieras.</p>
           </details>
           <details>
             <summary>¿Cómo se paga?</summary>
@@ -444,7 +438,7 @@
           <p class="eyebrow">Contacto</p>
           <h2>Ven a vernos</h2>
           <p class="section-sub">
-            Pasa por el gimnasio o escríbenos. Te respondemos con los turnos libres y los precios al día.
+            Pasa por el gimnasio o escríbenos. Te respondemos con los precios al día y te contamos cómo empezar.
           </p>
         </header>
 
@@ -494,7 +488,7 @@
                 </span>
                 <div>
                   <span class="contact-label">Horarios</span>
-                  <span class="contact-value" id="contactoHorario">Turnos de 7:00 a 21:00</span>
+                  <span class="contact-value" id="contactoHorario">Abierto de 7:00 a 21:00</span>
                 </div>
               </li>
 
@@ -504,7 +498,7 @@
           <aside class="card cta-card reveal">
             <h3>¿Nunca entrenaste?</h3>
             <p>
-              No pasa nada. Cuéntanos qué quieres lograr y te decimos qué plan y qué horario te convienen.
+              No pasa nada. Cuéntanos qué quieres lograr y te decimos qué plan te conviene.
             </p>
             <a class="btn btn-primary btn-block" data-wa data-wa-texto="Hola, es mi primera vez en AltaPinta GYM"
                href="https://wa.me/5491100000000" target="_blank" rel="noopener">Cuéntanos por WhatsApp</a>

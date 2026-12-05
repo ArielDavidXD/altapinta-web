@@ -1,8 +1,10 @@
 # Sitio web — AltaPinta GYM
 
 Landing del gimnasio con panel de administración. HTML + CSS + JavaScript,
-sin dependencias ni proceso de build. Los textos, precios, turnos y fotos se
-guardan en Supabase y se editan desde `/admin/`.
+sin dependencias ni proceso de build. Los textos de marketing, los planes
+(sus descripciones), los horarios y las fotos viven en el HTML; Supabase,
+editado desde `/admin/`, sigue mandando en contacto, entrenadores,
+apariencia, la foto de fondo del encabezado y los precios.
 
 ## Cómo verlo
 
@@ -40,6 +42,12 @@ Cambiala la primera vez desde la pestaña **Cuenta**.
 Los cambios se ven al instante en el sitio al tocar **Guardar cambios**.
 Las fotos se achican solas (máx. 1600 px) antes de subirse.
 
+> **Nota (sin turnos):** el sitio público ya no muestra turnos ni horarios de
+> una hora. Por eso la portada, los textos de planes, los pasos, la sección
+> Horarios y la galería salen del HTML (copía neutra y flexible). Del panel
+> siguen saliendo: dirección/WhatsApp/Instagram, entrenadores, tema y color
+> de acento, la foto de fondo y los **precios** de cada plan.
+
 ### Tema claro / oscuro
 
 - El sitio tiene un botón de sol/luna en el encabezado; la elección de cada
@@ -74,6 +82,17 @@ igual que la app de escritorio). Para actualizar también el sitio público:
 Si el panel tiene entrenadores cargados, esos mandan; `entrenadores.js` queda
 como respaldo. Si `entrenadores.js` tampoco tiene datos, se muestra el bloque
 de respaldo de `index.html`.
+
+## Fotos del gimnasio
+
+- Originales (fuente, no se publican): `web/fotos/`.
+- Optimizadas para web (≈675×900, JPEG calidad 70, `loading="lazy"`):
+  `web/img/galeria/`, usadas por la sección "El local".
+- Fondo del encabezado: `web/img/hero-sala.jpg`.
+- La imagen de la cartelera de precios (`photo_9`) se deja fuera a propósito.
+
+Si cambian las originales, vuelve a exportar versiones comprimidas a
+`web/img/galeria/` con el mismo nombre para que el HTML las siga encontrando.
 
 ## Cómo está armado
 

@@ -1,6 +1,9 @@
 /* ============================================================
    Contenido del sitio
-   Trae los datos desde Supabase y actualiza la página.
+   Trae desde Supabase solo lo que el panel sigue manejando:
+   contacto, entrenadores y apariencia (tema / color de acento).
+   El resto del contenido (textos, planes, horarios, galería)
+   vive en el HTML para no depender del modelo de turnos.
    Si no hay conexión, queda el contenido de respaldo del HTML.
    ============================================================ */
 
@@ -23,14 +26,14 @@
     });
   }
 
+  function digitos(valor) {
+    return String(valor == null ? "" : valor).replace(/\D/g, "");
+  }
+
   function dinero(valor) {
     var n = Number(valor);
     if (!isFinite(n)) return "";
     return "$" + n.toLocaleString("es-AR", { maximumFractionDigits: 0 });
-  }
-
-  function digitos(valor) {
-    return String(valor == null ? "" : valor).replace(/\D/g, "");
   }
 
   function texto(selector, valor) {
@@ -38,11 +41,6 @@
     document.querySelectorAll(selector).forEach(function (el) {
       el.textContent = valor;
     });
-  }
-
-  function horaCorta(hhmm) {
-    var partes = String(hhmm || "").split(":");
-    return String(parseInt(partes[0], 10) || 0);
   }
 
   function instagramUrl(valor) {
@@ -84,84 +82,26 @@
     if (contacto) contacto.setAttribute("href", "https://wa.me/" + whatsapp);
   }
 
-  /* ---------- Planes ---------- */
+  /* ---------- Precios (los sigue mandando el panel) ---------- */
 
-  function pintarPlanes(planes) {
-    var contenedor = document.getElementById("planesLista");
-    if (!contenedor || !planes || !planes.length) return;
+  function pintarPrecios(planes) {
+    if (!planes || !planes.length) return;
 
-    contenedor.innerHTML = planes.map(function (plan) {
-      var destacado = !!plan.destacado;
-      var beneficios = (plan.beneficios || []).map(function (b) {
-        var incluido = b.incluido !== false;
-        return '<li' + (incluido ? "" : ' class="muted-item"') + ">" +
-          esc(b.texto) + "</li>";
-      }).join("");
-
-      var etiqueta = plan.etiqueta
-        ? '<span class="badge">' + esc(plan.etiqueta) + "</span>"
-        : "";
-
-      var transferencia = plan.precioTransferencia
-        ? '<p class="price-alt">' + dinero(plan.precioTransferencia) +
-          " por transferencia</p>"
-        : "";
-
-      var mensaje = "Hola! Quiero el plan " + (plan.nombre || "");
-      var boton = destacado ? "Quiero este plan" : "Consultar";
-
-      return (
-        '<article class="card plan' + (destacado ? " plan-featured" : "") + '">' +
-          etiqueta +
-          '<header class="plan-head">' +
-            "<h3>" + esc(plan.nombre) + "</h3>" +
-            "<p>" + esc(plan.descripcion) + "</p>" +
-          "</header>" +
-          '<p class="price">' +
-            '<span class="price-main">' + dinero(plan.precioEfectivo) + "</span>" +
-            '<span class="price-note">efectivo</span>' +
-          "</p>" +
-          transferencia +
-          '<ul class="features">' + beneficios + "</ul>" +
-          '<a class="btn ' + (destacado ? "btn-primary" : "btn-ghost") + ' btn-block" ' +
-            'data-wa data-wa-texto="' + esc(mensaje) + '" ' +
-            'href="https://wa.me/" target="_blank" rel="noopener">' + boton + "</a>" +
-        "</article>"
-      );
-    }).join("");
-
-    aplicarWhatsapp();
-  }
-
-  /* ---------- Turnos ---------- */
-
-  function pintarTurnos(turnos) {
-    var contenedor = document.getElementById("turnosLista");
-    if (!contenedor || !turnos || !turnos.length) return;
-
-    var grupos = [];
-    turnos.forEach(function (turno) {
-      var nombre = turno.grupo || "Turnos";
-      var grupo = grupos.filter(function (g) { return g.nombre === nombre; })[0];
-      if (!grupo) {
-        grupo = { nombre: nombre, items: [] };
-        grupos.push(grupo);
+    planes.forEach(function (plan, i) {
+      var efectivo = document.querySelector('[data-precio="' + i + '-efectivo"]');
+      if (efectivo && plan.precioEfectivo != null) {
+        efectivo.textContent = dinero(plan.precioEfectivo);
       }
-      grupo.items.push(turno);
+      var transferencia = document.querySelector('[data-precio="' + i + '-transferencia"]');
+      if (transferencia) {
+        if (plan.precioTransferencia != null && plan.precioTransferencia !== "") {
+          transferencia.textContent = dinero(plan.precioTransferencia) + " por transferencia";
+          transferencia.hidden = false;
+        } else {
+          transferencia.hidden = true;
+        }
+      }
     });
-
-    contenedor.innerHTML = grupos.map(function (grupo) {
-      var slots = grupo.items.map(function (t) {
-        return "<li>" + esc(t.inicio) + " – " + esc(t.fin) + "</li>";
-      }).join("");
-
-      return (
-        '<div class="schedule-group">' +
-          "<h3>" + esc(grupo.nombre) + "</h3>" +
-          '<ul class="slots">' + slots + "</ul>" +
-        "</div>"
-      );
-    }).join("");
   }
 
   /* ---------- Entrenador ---------- */
@@ -246,54 +186,12 @@
     pintarEntrenadores(lista);
   }
 
-  /* ---------- Galería ---------- */
-
-  function pintarGaleria(fotos) {
-    var seccion = document.getElementById("galeria");
-    var contenedor = document.getElementById("galeriaLista");
-    if (!seccion || !contenedor) return;
-
-    if (!fotos || !fotos.length) {
-      seccion.hidden = true;
-      return;
-    }
-
-    contenedor.innerHTML = fotos.map(function (foto) {
-      var url = typeof foto === "string" ? foto : foto.url;
-      return (
-        '<a class="gallery-item" href="' + esc(url) + '" target="_blank" rel="noopener">' +
-          '<img src="' + esc(url) + '" alt="Foto del gimnasio" loading="lazy">' +
-        "</a>"
-      );
-    }).join("");
-
-    seccion.hidden = false;
-  }
-
-  /* ---------- Pasos ---------- */
-
-  function pintarPasos(pasos) {
-    var contenedor = document.getElementById("pasosLista");
-    if (!contenedor || !pasos || !pasos.length) return;
-
-    contenedor.innerHTML = pasos.map(function (paso, indice) {
-      return (
-        '<li class="card">' +
-          '<span class="step-num">' + String(indice + 1).padStart(2, "0") + "</span>" +
-          "<h3>" + esc(paso.titulo) + "</h3>" +
-          "<p>" + esc(paso.texto) + "</p>" +
-        "</li>"
-      );
-    }).join("");
-  }
-
   /* ---------- Contacto ---------- */
 
   function pintarContacto(contacto) {
     if (!contacto) return;
 
     texto("#contactoDireccion", contacto.direccion);
-    texto("#contactoHorario", contacto.horarioTexto);
 
     var mapa = document.getElementById("contactoMapa");
     if (mapa && contacto.direccion) {
@@ -341,34 +239,11 @@
   function pintarHero(sitio) {
     if (!sitio) return;
 
-    var hero = sitio.hero || {};
-    texto("[data-hero-etiqueta]", hero.etiqueta);
-    texto("[data-hero-titulo]", hero.titulo);
-    texto("[data-hero-destacado]", hero.tituloDestacado);
-    texto("[data-hero-bajada]", hero.bajada);
-    texto("[data-nota-pagos]", sitio.notaPagos);
-
+    /* Solo la foto de fondo viene del panel; los textos viven en el HTML. */
     var foto = document.getElementById("heroFoto");
-    if (foto && hero.foto) {
-      foto.style.backgroundImage = 'url("' + hero.foto.replace(/"/g, "%22") + '")';
+    if (foto && sitio.hero && sitio.hero.foto) {
+      foto.style.backgroundImage = 'url("' + sitio.hero.foto.replace(/"/g, "%22") + '")';
       foto.hidden = false;
-    }
-  }
-
-  function pintarNumeros(turnos, planes) {
-    if (turnos && turnos.length) {
-      texto("[data-stat-turnos]", String(turnos.length));
-
-      var inicios = turnos.map(function (t) { return t.inicio; }).sort();
-      var fines = turnos.map(function (t) { return t.fin; }).sort();
-      texto(
-        "[data-stat-horario]",
-        horaCorta(inicios[0]) + " a " + horaCorta(fines[fines.length - 1])
-      );
-    }
-
-    if (planes && planes.length) {
-      texto("[data-stat-planes]", String(planes.length));
     }
   }
 
@@ -446,13 +321,9 @@
 
     pintarHero(sitio);
     pintarContacto(contacto);
-    pintarNumeros(datos.turnos, datos.planes);
-    pintarPlanes(datos.planes);
-    pintarTurnos(datos.turnos);
+    pintarPrecios(datos.planes);
     pintarEntrenador(datos.entrenador);
     pintarEquipo(datos.entrenadores);
-    pintarGaleria(datos.galeria);
-    pintarPasos(datos.pasos);
     pintarJsonLd(sitio, contacto);
 
     if (window.GYM_CONTADORES) window.GYM_CONTADORES.animar();
