@@ -265,6 +265,32 @@
     });
   }
 
+  /* ---------- Descarga del APK: siempre la ultima release ---------- */
+
+  var enlaceApk = document.getElementById("apkLink");
+
+  if (enlaceApk && "fetch" in window) {
+    fetch(enlaceApk.getAttribute("data-api"))
+      .then(function (respuesta) {
+        return respuesta.ok ? respuesta.json() : null;
+      })
+      .then(function (release) {
+        if (!release || !release.assets) return;
+
+        var apk = release.assets.filter(function (archivo) {
+          return /\.apk$/i.test(archivo.name) && archivo.browser_download_url;
+        })[0];
+
+        if (!apk) return;
+
+        enlaceApk.href = apk.browser_download_url;
+        enlaceApk.setAttribute("download", apk.name);
+      })
+      .catch(function () {
+        /* sin API: queda el enlace fijo del HTML */
+      });
+  }
+
   /* ---------- Año del footer ---------- */
 
   var anio = document.getElementById("year");

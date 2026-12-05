@@ -127,8 +127,11 @@ El sitio es estático. Lo único que sale de la base local es
 La sección **"Obtené nuestra app"** descarga el APK desde GitHub Releases del
 repo `ArielDavidXD/GymApplication` (público):
 
-- Descarga directa:
-  `https://github.com/ArielDavidXD/GymApplication/releases/latest/download/app-release.apk`
+- El botón `#apkLink` consulta la API de GitHub
+  (`/repos/ArielDavidXD/GymApplication/releases/latest`) y usa el primer
+  archivo `.apk` de esa release, sea cual sea su nombre.
+- Si la API no responde (sin red o límite de peticiones), queda el enlace fijo
+  escrito en `index.html`.
 - Todas las versiones:
   `https://github.com/ArielDavidXD/GymApplication/releases`
 
@@ -144,13 +147,14 @@ repo `ArielDavidXD/GymApplication` (público):
 
 2. Entrar a https://github.com/ArielDavidXD/GymApplication/releases
    → **Draft a new release**.
-3. Elegir un tag nuevo (por ejemplo `v1.2`), adjuntar el APK con el nombre
-   `app-release.apk` y publicar.
-4. Listo: el botón del sitio siempre baja la última release, no hay que tocar
+3. Elegir un tag nuevo (por ejemplo `v1.3`), adjuntar el APK (renombrarlo a
+   algo claro como `AltaPintaGym.v1.3.apk`) y publicar.
+4. Listo: el botón del sitio baja siempre la última release, no hay que tocar
    el HTML.
 
-> El archivo adjunto debe llamarse siempre `app-release.apk` para que el
-> link `latest/download` siga funcionando.
+> Conviene actualizar de todos modos el `href` fijo de `#apkLink` en
+> `index.html` al archivo de la última release, para que la descarga funcione
+> también si la API de GitHub falla.
 
 ## Si se olvida la contraseña
 
