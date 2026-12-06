@@ -48,6 +48,15 @@ Las fotos se achican solas (máx. 1600 px) antes de subirse.
 > siguen saliendo: dirección/WhatsApp/Instagram, entrenadores, tema y color
 > de acento, la foto de fondo y los **precios** de cada plan.
 
+### Grupo de WhatsApp de practicantes
+
+El grupo **"Practicantes del GYM ALTA PINTA"**
+(`https://chat.whatsapp.com/JPGoxFAr3cNEuBVeH26uDO`) aparece en cuatro lugares
+de `index.html`: el menú del encabezado (**Comunidad**), la tarjeta de la
+sección **Cómo empezar**, la lista de **Contacto** y el pie de página.
+Si cambia el enlace de invitación, hay que reemplazarlo en esos cuatro sitios
+(buscá `chat.whatsapp.com`).
+
 ### Tema claro / oscuro
 
 - El sitio tiene un botón de sol/luna en el encabezado; la elección de cada
