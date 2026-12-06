@@ -284,7 +284,10 @@
         if (!apk) return;
 
         enlaceApk.href = apk.browser_download_url;
-        enlaceApk.setAttribute("download", apk.name);
+        enlaceApk.setAttribute(
+          "download",
+          enlaceApk.getAttribute("data-nombre") || apk.name
+        );
       })
       .catch(function () {
         /* sin API: queda el enlace fijo del HTML */

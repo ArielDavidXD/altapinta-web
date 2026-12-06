@@ -130,6 +130,11 @@ repo `ArielDavidXD/GymApplication` (público):
 - El botón `#apkLink` consulta la API de GitHub
   (`/repos/ArielDavidXD/GymApplication/releases/latest`) y usa el primer
   archivo `.apk` de esa release, sea cual sea su nombre.
+- El archivo se guarda con el nombre puesto en `data-nombre`
+  (`AltaPintaGym.apk`). Ojo: como el APK vive en `github.com` (otro origen),
+  el navegador ignora ese nombre y usa el del archivo de la release. Para que
+  la descarga se llame de verdad `AltaPintaGym.apk`, el archivo adjunto de la
+  release tiene que llamarse así.
 - Si la API no responde (sin red o límite de peticiones), queda el enlace fijo
   escrito en `index.html`.
 - Todas las versiones:
@@ -147,8 +152,8 @@ repo `ArielDavidXD/GymApplication` (público):
 
 2. Entrar a https://github.com/ArielDavidXD/GymApplication/releases
    → **Draft a new release**.
-3. Elegir un tag nuevo (por ejemplo `v1.3`), adjuntar el APK (renombrarlo a
-   algo claro como `AltaPintaGym.v1.3.apk`) y publicar.
+3. Elegir un tag nuevo (por ejemplo `v1.3`), adjuntar el APK renombrado a
+   `AltaPintaGym.apk` y publicar.
 4. Listo: el botón del sitio baja siempre la última release, no hay que tocar
    el HTML.
 
